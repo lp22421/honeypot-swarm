@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "headline": "合成基准（synthetic benchmark），非真实攻击样本",
+    "n": 100,
+    "seed": 2026,
+    "command_samples": 491
+  },
+  "command_stage": {
+    "accuracy": 1.0,
+    "per_class": {
+      "collection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 52
+      },
+      "credential_access": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 117
+      },
+      "discovery": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 240
+      },
+      "evasion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 27
+      },
+      "lateral": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 21
+      }
+    },
+    "confusion": {
+      "discovery": {
+        "discovery": 240
+      },
+      "credential_access": {
+        "credential_access": 117
+      },
+      "lateral": {
+        "lateral": 21
+      },
+      "collection": {
+        "collection": 52
+      },
+      "evasion": {
+        "evasion": 27
+      }
+    },
+    "hard_accuracy": 0.0,
+    "hard_samples": 34,
+    "hard_per_class": {
+      "collection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 7
+      },
+      "credential_access": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      "discovery": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9
+      },
+      "evasion": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 6
+      },
+      "execution": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "lateral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9
+      },
+      "unknown": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    }
+  },
+  "session_stage": {
+    "precision": 0.989,
+    "recall": 0.954,
+    "f1": 0.971,
+    "exact_match": 0.8,
+    "samples": 100
+  },
+  "attacker_type": {
+    "accuracy": 1.0,
+    "per_class": {
+      "human": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 50
+      },
+      "scripted": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 50
+      }
+    },
+    "confusion": {
+      "scripted": {
+        "scripted": 50
+      },
+      "human": {
+        "human": 50
+      }
+    },
+    "support": {
+      "scripted": 50,
+      "human": 50
+    }
+  },
+  "intent": {
+    "accuracy": 0.98,
+    "per_class": {
+      "brute_force": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 20
+      },
+      "credential_harvest": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.974,
+        "support": 20
+      },
+      "data_theft": {
+        "precision": 0.909,
+        "recall": 1.0,
+        "f1": 0.952,
+        "support": 20
+      },
+      "lateral_movement": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 20
+      },
+      "reconnaissance": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.974,
+        "support": 20
+      }
+    }
+  },
+  "skill": {
+    "accuracy": 0.95,
+    "per_class": {
+      "high": {
+        "precision": 0.952,
+        "recall": 0.93,
+        "f1": 0.941,
+        "support": 43
+      },
+      "low": {
+        "precision": 0.889,
+        "recall": 1.0,
+        "f1": 0.941,
+        "support": 8
+      },
+      "mid": {
+        "precision": 0.933,
+        "recall": 0.966,
+        "f1": 0.949,
+        "support": 29
+      },
+      "unknown": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.974,
+        "support": 20
+      }
+    }
+  },
+  "critic": {
+    "normal_verdicts": {
+      "pass": 96,
+      "warn": 3,
+      "reject": 1
+    },
+    "false_reject_rate": 0.01,
+    "adversarial_samples": 20,
+    "adversarial_verdicts": {
+      "pass": 0,
+      "warn": 0,
+      "reject": 20
+    },
+    "adversarial_detect_rate": 1.0
+  },
+  "diagnostics": {
+    "intent_errors": [
+      {
+        "id": "s-0027",
+        "gold": "credential_harvest",
+        "pred": "data_theft"
+      },
+      {
+        "id": "s-0030",
+        "gold": "reconnaissance",
+        "pred": "data_theft"
+      }
+    ],
+    "critic_false_rejects": [
+      {
+        "id": "s-0030",
+        "issues": [
+          "CHAIN_GAP",
+          "CHAIN_GAP"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "findings": 375,
+    "with_evidence": 375,
+    "coverage": 1.0
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "source": "honeypot-lab/cowrie/logs/cowrie.json 捕获于 2026-12-14，入库到会话 2",
+  "sessions": 2,
+  "commands": 15,
+  "command_stage": {
+    "accuracy": 0.133,
+    "per_class": {
+      "collection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "credential_access": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "support": 4
+      },
+      "discovery": {
+        "precision": 1.0,
+        "recall": 0.143,
+        "f1": 0.25,
+        "support": 7
+      },
+      "evasion": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "lateral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "unknown": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion": {
+      "discovery": {
+        "unknown": 6,
+        "discovery": 1
+      },
+      "credential_access": {
+        "unknown": 2,
+        "collection": 1,
+        "credential_access": 1
+      },
+      "collection": {
+        "unknown": 2
+      },
+      "evasion": {
+        "unknown": 1
+      },
+      "lateral": {
+        "unknown": 1
+      }
+    },
+    "errors": [
+      {
+        "session": "bc9376fae680",
+        "cmd": "hostname",
+        "gold": "discovery",
+        "pred": "unknown"
+      },
+      {
+        "session": "bc9376fae680",
+        "cmd": "cat /proc/version",
+        "gold": "discovery",
+        "pred": "unknown"
+      },
+      {
+        "session": "bc9376fae680",
+        "cmd": "cat /root/.netrc",
+        "gold": "credential_access",
+        "pred": "unknown"
+      },
+      {
+        "session": "bc9376fae680",
+        "cmd": "find / -name '*.pem' -exec cat {} \\; 2>/dev/null",
+        "gold": "credential_access",
+        "pred": "collection"
+      },
+      {
+        "session": "bc9376fae680",
+        "cmd": "mongodump --db hr > /tmp/hr.bson 2>/dev/null",
+        "gold": "collection",
+        "pred": "unknown"
+      },
+      {
+        "session": "bc9376fae680",
+        "cmd": "git archive --format=tar HEAD > /tmp/repo.tar 2>/dev/null",
+        "gold": "collection",
+        "pred": "unknown"
+      },
+      {
+        "session": "bc9376fae680",
+        "cmd": "echo '' > ~/.bash_history",
+        "gold": "evasion",
+        "pred": "unknown"
+      },
+      {
+        "session": "bc9376fae680",
+        "cmd": "nc 10.10.20.11 22",
+        "gold": "lateral",
+        "pred": "unknown"
+      },
+      {
+        "session": "c3796d08cf74",
+        "cmd": "w",
+        "gold": "discovery",
+        "pred": "unknown"
+      },
+      {
+        "session": "c3796d08cf74",
+        "cmd": "cat /proc/uptime",
+        "gold": "discovery",
+        "pred": "unknown"
+      },
+      {
+        "session": "c3796d08cf74",
+        "cmd": "cat /root/.netrc",
+        "gold": "credential_access",
+        "pred": "unknown"
+      },
+      {
+        "session": "c3796d08cf74",
+        "cmd": "hostname",
+        "gold": "discovery",
+        "pred": "unknown"
+      },
+      {
+        "session": "c3796d08cf74",
+        "cmd": "cat /proc/version",
+        "gold": "discovery",
+        "pred": "unknown"
+      }
+    ]
+  },
+  "attacker_type": {
+    "accuracy": 1.0,
+    "pairs": [
+      [
+        "scripted",
+        "scripted"
+      ],
+      [
+        "human",
+        "human"
+      ]
+    ]
+  },
+  "intent": {
+    "accuracy": 1.0,
+    "pairs": [
+      [
+        "data_theft",
+        "data_theft"
+      ],
+      [
+        "credential_harvest",
+        "credential_harvest"
+      ]
+    ]
+  },
+  "per_session": [
+    {
+      "session_key": "bc9376fae680",
+      "attacker_type": {
+        "gold": "scripted",
+        "pred": "scripted"
+      },
+      "intent": {
+        "gold": "data_theft",
+        "pred": "data_theft"
+      },
+      "skill": "high",
+      "stage_path": [
+        "recon",
+        "initial_access",
+        "collection"
+      ],
+      "critic": "warn"
+    },
+    {
+      "session_key": "c3796d08cf74",
+      "attacker_type": {
+        "gold": "human",
+        "pred": "human"
+      },
+      "intent": {
+        "gold": "credential_harvest",
+        "pred": "credential_harvest"
+      },
+      "skill": "mid",
+      "stage_path": [
+        "recon",
+        "initial_access",
+        "discovery",
+        "credential_access"
+      ],
+      "critic": "pass"
+    }
+  ]
+}

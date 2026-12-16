@@ -1,0 +1,8 @@
+{"ts": "2026-12-15T01:20:00+00:00", "src_ip": "10.0.0.5", "method": "GET", "path": "/health", "body": "", "ua": "kube-probe/1.27", "status": 200}
+{"ts": "2026-12-15T01:20:30+00:00", "src_ip": "10.0.0.5", "method": "GET", "path": "/api/user?id=1", "body": "", "ua": "Mozilla/5.0", "status": 200}
+{"ts": "2026-12-15T01:21:00+00:00", "src_ip": "10.0.0.5", "method": "GET", "path": "/api/user?id=2", "body": "", "ua": "Mozilla/5.0", "status": 200}
+{"ts": "2026-12-15T01:21:30+00:00", "src_ip": "10.0.0.5", "method": "POST", "path": "/api/user", "body": "{\"name\":\"alice\",\"age\":30}", "ua": "Mozilla/5.0", "status": 200}
+{"ts": "2026-12-15T01:22:00+00:00", "src_ip": "10.0.0.5", "method": "GET", "path": "/api/user?id=3", "body": "", "ua": "Mozilla/5.0", "status": 200}
+{"ts": "2026-12-15T01:22:30+00:00", "src_ip": "10.0.0.5", "method": "POST", "path": "/api/user", "body": "{\"name\":\"bob\",\"age\":25}", "ua": "Mozilla/5.0", "status": 200}
+{"ts": "2026-12-15T01:23:00+00:00", "src_ip": "10.0.0.5", "method": "GET", "path": "/health", "body": "", "ua": "kube-probe/1.27", "status": 200}
+{"ts": "2026-12-15T01:23:30+00:00", "src_ip": "10.0.0.5", "method": "GET", "path": "/api/user?id=4", "body": "", "ua": "Mozilla/5.0", "status": 200}
