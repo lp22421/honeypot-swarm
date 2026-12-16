@@ -1,0 +1,12 @@
+﻿fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+SQLAlchemy>=2.0
+python-dotenv>=1.0
+# 切 PostgreSQL 时再装：
+# psycopg[binary]>=3.1
+# Alembic 待网络可用后启用（见 docs/阶段二验收记录.md）：
+# alembic>=1.13
+
+

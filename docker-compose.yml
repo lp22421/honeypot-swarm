@@ -1,0 +1,37 @@
+# DeceptionOps 后端
+# 单机启动：docker compose up -d
+# 环境变量在同目录 .env 中配置（见 .env.example）
+services:
+  api:
+    build:
+      context: .
+      args:
+        PIP_INDEX: https://mirrors.aliyun.com/pypi/simple/
+    image: deceptionops/api:0.1.0
+    container_name: deceptionops-api
+    restart: unless-stopped
+    ports:
+      # 只绑定本机回环；要对外提供服务请在前面加反向代理
+      - "127.0.0.1:8000:8000"
+    environment:
+      - TZ=Asia/Shanghai
+      - DATABASE_URL=${DATABASE_URL:-sqlite:////data/ihfs.db}
+      - AUTO_CREATE_TABLES=${AUTO_CREATE_TABLES:-true}
+      - SECRET_KEY=${SECRET_KEY:-dev-insecure-secret-change-me}
+      - LLM_PROVIDER=${LLM_PROVIDER:-fake}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.deepseek.com/v1}
+      - LLM_MODEL_FAST=${LLM_MODEL_FAST:-deepseek-chat}
+      - LLM_MODEL_STRONG=${LLM_MODEL_STRONG:-deepseek-chat}
+      - LLM_TIMEOUT=${LLM_TIMEOUT:-30}
+      - LLM_MAX_RETRIES=${LLM_MAX_RETRIES:-2}
+    volumes:
+      # 数据持久化
+      - ./data:/data
+      # 代码热更新（开发期）；生产可移除
+      - ./app:/app/app
+      - ./tests:/app/tests
+      # 蜜罐日志只读挂载，采集器从这里读
+      - ../honeypot-lab/cowrie/logs:/logs:ro
+      # 前端构建产物
+      - ../frontend/dist:/app/static:ro
