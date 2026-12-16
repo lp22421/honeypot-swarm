@@ -1,0 +1,80 @@
+{
+  "source": "honeypot-lab/cowrie/logs/cowrie.json 捕获于 2026-12-14，入库到会话 2",
+  "note": "标签为人工语义标注，与规则实现无关；会话类型由构造方式确定",
+  "sessions": [
+    {
+      "session_key": "bc9376fae680",
+      "attacker_type": "scripted",
+      "intent": "data_theft",
+      "commands": [
+        {
+          "cmd": "hostname",
+          "stage": "discovery"
+        },
+        {
+          "cmd": "cat /proc/version",
+          "stage": "discovery"
+        },
+        {
+          "cmd": "cat /root/.netrc",
+          "stage": "credential_access"
+        },
+        {
+          "cmd": "find / -name '*.pem' -exec cat {} \\; 2>/dev/null",
+          "stage": "credential_access"
+        },
+        {
+          "cmd": "mongodump --db hr > /tmp/hr.bson 2>/dev/null",
+          "stage": "collection"
+        },
+        {
+          "cmd": "git archive --format=tar HEAD > /tmp/repo.tar 2>/dev/null",
+          "stage": "collection"
+        },
+        {
+          "cmd": "echo '' > ~/.bash_history",
+          "stage": "evasion"
+        },
+        {
+          "cmd": "nc 10.10.20.11 22",
+          "stage": "lateral"
+        }
+      ]
+    },
+    {
+      "session_key": "c3796d08cf74",
+      "attacker_type": "human",
+      "intent": "credential_harvest",
+      "commands": [
+        {
+          "cmd": "w",
+          "stage": "discovery"
+        },
+        {
+          "cmd": "cat /proc/uptime",
+          "stage": "discovery"
+        },
+        {
+          "cmd": "ls -la /app",
+          "stage": "discovery"
+        },
+        {
+          "cmd": "cat /app/.env",
+          "stage": "credential_access"
+        },
+        {
+          "cmd": "cat /root/.netrc",
+          "stage": "credential_access"
+        },
+        {
+          "cmd": "hostname",
+          "stage": "discovery"
+        },
+        {
+          "cmd": "cat /proc/version",
+          "stage": "discovery"
+        }
+      ]
+    }
+  ]
+}
